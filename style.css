@@ -1,0 +1,429 @@
+:root {
+    --primary-color: #2ecc71;
+    --secondary-color: #27ae60;
+    --dark-color: #2c3e50;
+    --light-color: #ecf0f1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    background-image:url("/fitness2.jpg");
+}
+
+/* Header Styles */
+.header {
+    background-color: rgba(0, 0, 0, 1);
+    padding: 1rem;
+    position:sticky;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.left {
+    display: flex;
+    align-items: center;
+}
+
+.left img {
+    width: 130px;
+    margin-right: 1rem;
+    border-radius: 5%;
+}
+
+.left div {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+.mid .btn_one{
+    color: white;
+    /* opacity: 0; */
+    /* font-size: 2.5rem; */
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: var(--primary-color);
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    white-space: nowrap; /* Prevents button text from wrapping */
+}
+
+.login-btn {
+    background-color: transparent;
+    color: white;
+    border: 2px solid var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.login-btn i {
+    font-size: 1.2rem;
+}
+
+.signup-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+.user{
+   color: black;
+   width: 20px;
+   padding: 0 5px 0 5px;
+   font-size: 20px; 
+}
+/* Main    (Hero Sectio)n */
+
+/* Update hero section styles */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url('fitness2.jpg') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 0 1rem;
+    transition: margin-left 0.4s linear; /* Add transition */
+}
+
+/* Add this to adjust hero content when sidebar is open */
+@media (max-width: 768px) {
+    #check:checked ~ .hero {
+        margin-left: 130px; /* Match sidebar width */
+    }
+    
+    #check:checked ~ .features {
+        margin-left: 130px;
+    }
+}
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.cta-btn {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1.2rem;
+    padding: 1rem 2rem;
+}
+
+/* Features Section */
+.features {
+    padding: 5rem 2rem;
+    background-color: rgb(216, 202, 202);
+    background-image: url("/fitness1.jpg");
+    background-size: auto;
+    background-position: cover;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.features h2 {
+    text-align: center;
+    margin-bottom: 3em;
+    color: var(--dark-color);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: palegoldenrod;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 2px 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+.feature-card i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    margin: 10% auto;
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    padding: 3rem 2rem;
+    transition: margin-left 0.4s linear;
+}
+
+.footer-content {
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.footer-section h4 {
+    margin-bottom: 1rem;
+    padding: 0 0 0 10px;
+}
+.footer-section p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: white;
+    text-decoration: none;
+}
+.contact{
+        color: #fff;   
+}
+.follow{
+    color: white;
+    padding: 0px;
+    text-align: center;
+    background-color:black;
+    height: 150px;
+    transition: margin-left 0.4s linear;
+}
+.follow i{
+    color: white;
+    padding: 5px 10px ;
+    font-size: 25px;
+    opacity: 0.5;
+}
+.follow i:hover{
+    opacity: 1;
+}
+/* .btn_one,#check{
+    top: 120px;
+    z-index: 1001;
+} */
+.btn_one i{
+    position: fixed;
+    top: 115px;
+    font-size: 20px;
+    left: -112px;
+    cursor: pointer;
+    transition: all 0.3s linear;
+}
+.btn_one i:hover{
+    font-size: 25px;
+}
+.sidebar_menu .btn_two i{ 
+    position: absolute;
+    top: -28px;
+    left: 115px; 
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s linear;
+    color: white;
+    opacity: 0;
+
+}
+
+#check{
+    display: none;
+}
+
+.sidebar_menu{
+    left: -300px;
+    position: fixed;
+    margin-top: 10px;
+    top: 140px;
+    height:calc(100vh - 140px);
+    width: 130px;
+    padding:10px 10px;
+    padding:10px 10px;
+    transition: all 0.4s linear;
+    background:rgba(0, 0, 0, 0.92);
+    opacity: 0.8;
+    /* overflow-y: auto; */
+}
+.sidebar_menu ul li{
+    padding:10px 10px;
+}
+.sidebar_menu ul li a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+.sidebar_menu ul li a:hover{
+    color: violet;
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+    #check:checked ~ .sidebar_menu{
+        left: 0;
+    }
+    .btn_one i{
+        position: absolute;
+        top: 120px;
+        font-size: 20px;
+        left: 12px;
+        cursor: pointer;
+        transition: all 0.3s linear;
+    }
+    .btn_one i:hover{
+        font-size: 25px;
+    }
+    .btn_two i:hover{
+        font-size: 25px;
+    }   
+    #check:checked ~ .btn_one i{
+        opacity: 0;
+    }
+    #check:checked~ .sidebar_menu .btn_two i{
+        transition: all 0.7s linear;
+        opacity: 1;
+    }    
+    .mid{
+        display: none;
+        
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .right {
+        flex-direction: row;
+        gap: 5px;
+    }
+
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+    .features {
+        background-attachment: fixed;
+        margin-left: 0;
+    }
+
+    #check:checked ~ .features {
+        margin-left: 130px;
+        width: calc(100% - 130px);
+    }
+
+    #check:checked ~ footer {
+        margin-left: 130px;
+        width: calc(100% - 130px);
+    }
+
+    #check:checked ~ .follow {
+        margin-left: 130px;
+        width: calc(100% - 130px);
+    }
+    .follow {
+        padding: 10px 5px;
+        height: auto;
+    }
+
+    .follow h3 {
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+    }
+
+    .follow p {
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+
+    .follow i {
+        padding: 3px 6px;
+        font-size: 20px;
+    }
+
+    #check:checked ~ .follow {
+        margin-left: 130px;
+        width: calc(100% - 130px);
+        transition: all 0.4s linear;
+    }
+}
+
+@media (max-width: 480px) {
+    .left img {
+        width: 100px;
+    }
+
+    .left div {
+        font-size: 1.2rem;
+    }
+}
